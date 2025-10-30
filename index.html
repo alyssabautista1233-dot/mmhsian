@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Career Smart Pathways — Final</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --accent1:#F5AE53;
+  --accent2:#764ba2;
+  --accent3:#3dd7b0;
+  --bg:#1a0d2e;
+  --card-bg:rgba(255,255,255,0.04);
+  --nav-glow:0 8px 40px rgba(118,75,162,0.12);
+  --pill-glow:0 12px 40px rgba(3,215,176,0.08)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Quicksand",system-ui,Arial,sans-serif;background:linear-gradient(135deg,#1a0d2e 0%,#2d1b69 50%,#764ba2 100%);color:#f3f3f3;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;position:relative;min-height:100vh}
+.space-background{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;overflow:hidden}
+.deep-space-gradient{position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at center,rgba(118,75,162,0.15) 0%,rgba(26,13,46,0.9) 50%,rgba(0,0,0,0.8) 100%)}
+.nebula{position:absolute;border-radius:50%;filter:blur(60px);opacity:.3;animation:float 20s ease-in-out infinite}
+.nebula1{width:400px;height:400px;background:radial-gradient(circle,rgba(245,174,83,0.4) 0%,transparent 70%);top:10%;left:20%;animation-delay:0s}
+.nebula2{width:300px;height:300px;background:radial-gradient(circle,rgba(118,75,162,0.3) 0%,transparent 70%);top:60%;right:15%;animation-delay:-7s}
+.nebula3{width:250px;height:250px;background:radial-gradient(circle,rgba(61,215,176,0.25) 0%,transparent 70%);bottom:20%;left:10%;animation-delay:-14s}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(30px,-30px) rotate(120deg)}66%{transform:translate(-20px,20px) rotate(240deg)}}
+.header{position:fixed;left:0;right:0;top:0;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;z-index:3000;background:rgba(26,13,46,0.95);height:60px;backdrop-filter:blur(10px)}
+.title{font-size:20px;font-weight:600}
+.navlinks{display:flex;gap:8px;align-items:center}
+.nav-btn{appearance:none;-webkit-appearance:none;background:linear-gradient(135deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.06);color:#fff;padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600;box-shadow:var(--nav-glow);transition:transform .18s ease,box-shadow .18s ease,background .18s}
+.nav-btn:hover{transform:translateY(-3px);box-shadow:0 12px 60px rgba(118,75,162,0.16);background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#111}
+.page{position:absolute;inset:0;display:none;align-items:flex-start;justify-content:center;padding:195px 18px 60px;overflow:auto;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s;z-index:1}
+.page.show{display:flex;flex-direction:column;opacity:1;transform:translateY(0)}
+.welcome{align-items:center;justify-content:center;text-align:center;padding:40px}
+.logo-icon{width:84px;height:84px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--accent1);color:var(--accent2);font-size:36px;margin-bottom:18px;box-shadow:0 0 26px rgba(245,174,83,.14);animation:logoPulse 2.6s infinite}
+@keyframes logoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+h1{font-family:"Great Vibes",cursive;font-size:44px;color:#fff;margin-bottom:8px;text-shadow:0 0 10px rgba(245,174,83,.35)}
+.intro{max-width:880px;color:#dfe4ffcc;font-size:18px;line-height:1.45;margin:0 auto 18px}
+.cta-large{appearance:none;-webkit-appearance:none;padding:12px 26px;border-radius:999px;border:none;cursor:pointer;font-weight:800;color:#111;background:linear-gradient(90deg,var(--accent1),#ff6f91,var(--accent2));background-size:200% 100%;box-shadow:0 10px 40px rgba(118,75,162,.12);transition:transform .25s ease,background-position .8s ease,box-shadow .25s}
+.cta-large:hover{transform:translateY(-6px) scale(1.02);background-position:100% 0;box-shadow:0 18px 60px rgba(118,75,162,.18)}
+.panel{width:100%;max-width:1280px;margin:0 auto;border-radius:16px;padding:36px;background:linear-gradient(145deg,rgba(30,30,60,0.95),rgba(50,20,70,0.95));border:2px solid rgba(245,174,83,0.12);box-shadow:0 20px 60px rgba(0,0,0,0.6);position:relative;z-index:2}
+.panel h2{font-size:28px;color:var(--accent1);margin-bottom:20px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;justify-items:center;margin-top:40px}
+.card{background:var(--card-bg);padding:24px;border-radius:16px;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:transform .22s,box-shadow .22s,background .22s;width:100%;max-width:320px}
+.card:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(0,0,0,0.5);background:rgba(255,255,255,0.06)}
+.card i{font-size:48px;color:var(--accent1);margin-bottom:16px;text-shadow:0 0 10px rgba(245,174,83,.5)}
+.card h3{font-size:22px;font-weight:600;margin-bottom:12px;text-align:center}
+.card p{font-size:16px;color:#ddd;text-align:center;line-height:1.4;margin-bottom:20px}
+.rockets{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.rocket-card{width:560px;min-height:600px;border-radius:14px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);transition:transform .24s,box-shadow .24s;display:flex;flex-direction:column}
+.rocket-top{display:flex;align-items:center;gap:16px}
+.rocket-glow{width:120px;height:120px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,0.02),transparent 30%),linear-gradient(135deg,rgba(245,174,83,0.08),rgba(118,75,162,0.06));box-shadow:0 0 30px rgba(245,174,83,0.06)}
+.rocket-glow i{font-size:76px;color:var(--accent1);filter:drop-shadow(0 0 14px rgba(245,174,83,.22))}
+.rocket-title{font-size:22px;color:var(--accent1);font-weight:600}
+.rocket-info{margin-top:20px;font-size:16px;color:#e8e8f2;line-height:1.55;max-height:400px;overflow:auto;padding-right:8px}
+.rocket-actions{display:flex;justify-content:center;margin-top:18px;gap:12px}
+.rocket-cta{padding:12px 18px;border-radius:999px;border:none;cursor:pointer;font-weight:700}
+.rocket-cta.primary{background:linear-gradient(135deg,var(--accent1),var(--accent2));color:#111;box-shadow:0 10px 40px rgba(118,75,162,.08)}
+.flashcard{background:rgba(255,255,255,0.02);border-radius:12px;padding:22px;border:1px solid rgba(255,255,255,0.03)}
+.q{font-size:20px;font-weight:600;margin-bottom:8px}
+.progress{font-size:14px;color:#cfcfe8;margin-bottom:12px}
+.yn-controls{display:flex;gap:14px;justify-content:center;margin-top:12px}
+.yn-controls button{padding:12px 20px;border-radius:12px;border:none;cursor:pointer;font-weight:700}
+.yn-yes{background:linear-gradient(135deg,#3dd7b0,#00b894);color:#031;box-shadow:0 10px 40px rgba(0,0,0,0.06)}
+.yn-no{background:linear-gradient(135deg,#ff7b9b,#ff9671);color:#111;box-shadow:0 10px 40px rgba(0,0,0,0.06)}
+.choice{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer;margin-bottom:10px;border:1px solid transparent;transition:border-color .2s,transform .18s}
+.choice:hover{border-color:rgba(245,174,83,0.12);transform:translateY(-4px)}
+.career-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;justify-items:center;max-width:1000px;margin:40px auto 0;padding:0 10px}
+.career-tile{background:rgba(255,255,255,0.03);padding:20px;border-radius:20px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,0.02);transition:transform .2s;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:200px;min-height:150px}
+.career-tile:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.4);border-color:var(--accent1)}
+.career-title{font-size:15px;font-weight:600;line-height:1.3;text-align:center}
+.school-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px;justify-items:center;max-width:1200px;margin:0 auto}
+.school-card{background:rgba(255,255,255,0.03);border-radius:14px;padding:22px;border:1px solid rgba(255,255,255,0.02);display:flex;gap:16px;align-items:flex-start;transition:transform .16s,box-shadow .16s;width:100%;max-width:500px}
+.school-logo{
+  width:96px;
+  height:96px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#111;
+  font-weight:800;
+  font-size:24px;
+}
+.school-meta h3{font-size:20px;color:var(--accent1);margin-bottom:6px}
+.school-meta p{color:#dcdce8;font-size:15px;line-height:1.45}
+
+/* ALUMNI PAGE TURN CSS - MODIFIED */
+.alumni-wrap{perspective:2000px;max-width:480px;margin:20px auto;height:580px;overflow:visible;position:relative;z-index:2}
+.alumni-track{position:relative;width:100%;height:100%;transition:none;transform-style:preserve-3d;display:block;}
+.alumni-card{position:absolute;inset:0;min-width:100%;min-height:100%;background:rgba(255,255,255,0.03);border-radius:12px;padding:20px;text-align:center;display:flex;flex-direction:column;transition:transform .8s ease,opacity .8s ease;transform-style:preserve-3d;backface-visibility:hidden;box-shadow:0 10px 40px rgba(0,0,0,0.6);opacity:0;z-index:1;transform:rotateY(0deg) scale(0.95); pointer-events:none;}
+
+.alumni-card.active-page{opacity:1;z-index:10;transform:rotateY(0deg) scale(1);pointer-events:auto;}
+.alumni-card.flip-out-next{transform-origin:right center;transform:rotateY(-180deg);opacity:0.2;z-index:5;pointer-events:none;}
+.alumni-card.flip-out-prev{transform-origin:left center;transform:rotateY(180deg);opacity:0.2;z-index:5;pointer-events:none;}
+
+.alumni-card img{width:100%;height:280px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+.alumni-card h3{font-size:24px;margin-bottom:6px;color:var(--accent1)}
+.alumni-card p{font-size:16px;color:#ddd;line-height:1.6; flex-grow:1; margin-top:10px}
+
+.alumni-controls{display:flex;gap:12px;justify-content:center;margin-top:20px;position:relative;z-index:2}
+.arrow-btn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff;padding:5px 12px;border-radius:8px;cursor:pointer}
+.arrow-btn:hover{background:rgba(255,255,255,0.06)}
+/* END ALUMNI PAGE TURN CSS */
+
+.university-logo-large{
+  width:72px;
+  height:72px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#111;
+  font-weight:800;
+}
+.detail-section{margin-top:14px}
+.programs-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.program-item{background:rgba(255,255,255,0.02);padding:8px;border-radius:8px}
+.result-panel{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(245,174,83,0.08);margin-top:14px;text-align:center}
+
+/* Track Detail Page Layout */
+.track-detail-layout {
+  display: flex;
+  gap: 24px;
+  width: 100vw;
+  margin: 0 auto;
+  max-width: 100vw;
+  justify-content: center;
+  align-items: flex-start;
+}
+.track-detail-left {
+  flex: 0 0 280px;
+  min-width: 220px;
+  max-width: 320px;
+  margin: 24px 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.track-detail-right {
+  flex: 1 1 0%;
+  min-width: 220px;
+  max-width: 750px;
+  margin-top: 24px;
+  margin-right: 24px;
+  margin-left: 0;
+}
+/* VISUALLY APPEALING MENU BUTTONS FOR TRACK DETAIL */
+.track-col {
+  background: linear-gradient(120deg,rgba(118,75,162,0.18) 0%,rgba(245,174,83,0.19) 100%);
+  border-radius: 22px;
+  padding: 20px 18px;
+  color: #fff;
+  font-size:1.08rem;
+  font-weight:600;
+  text-align:left;
+  box-shadow:
+    0 2px 12px 2px rgba(118,75,162,0.12),
+    0 6px 24px 6px rgba(245,174,83,0.12),
+    0 1px 4px #764ba2;
+  transition: transform .18s, box-shadow .18s, background .22s;
+  cursor:pointer;
+  border:2.5px solid rgba(245,174,83,0.13);
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin:0;
+  min-height:62px;
+  letter-spacing:0.5px;
+  backdrop-filter:blur(2px);
+  overflow:hidden;
+}
+.track-col .icon {
+  font-size:2.15em;
+  margin-bottom:0;
+  color:var(--accent1);
+  text-shadow: 0 2px 8px rgba(245,174,83,0.25),0 1px 3px #3dd7b0;
+  transition:transform .18s;
+  filter: drop-shadow(0 0 4px #764ba2);
+  flex-shrink:0;
+}
+.track-col strong {
+  font-size:1.11em;
+  color:var(--accent1);
+  letter-spacing:0.7px;
+  font-weight:700;
+  margin-bottom:0;
+  text-shadow:0 1px 6px rgba(245,174,83,0.19),0 1px 4px #764ba2;
+  background: linear-gradient(90deg, #F5AE53, #764ba2 98%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip:text;
+}
+.track-col::before {
+  content:'';
+  position:absolute;
+  left:8px; top:8px; right:8px; bottom:8px;
+  border-radius:16px;
+  pointer-events:none;
+  background:linear-gradient(120deg,rgba(245,174,83,0.06) 0%,rgba(118,75,162,0.06) 100%);
+  box-shadow:0 0 24px 8px rgba(61,215,176,0.08);
+  z-index:0;
+}
+.track-col:hover, .track-col.active {
+  background:linear-gradient(100deg,#764ba2 18%, #F5AE53 100%);
+  color:#111;
+  border-color:var(--accent1);
+  box-shadow:0 16px 40px rgba(118,75,162,.18),0 3px 28px #F5AE53AA,0 0 32px #3dd7b0;
+  transform:translateY(-7px) scale(1.07);
+  z-index:2;
+}
+.track-col:hover .icon, .track-col.active .icon {
+  transform:scale(1.13) rotateZ(-6deg);
+  color:#fff0d0;
+  text-shadow:0 6px 18px #F5AE53,0 2px 20px #764ba2;
+  filter:drop-shadow(0 0 8px #F5AE53);
+}
+.track-detail-content {
+  margin-top: 0;
+  background: linear-gradient(120deg,rgba(245,174,83,0.13),rgba(118,75,162,0.11));
+  border-radius: 18px;
+  padding: 32px 30px;
+  color: #111;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  box-shadow: 0 8px 30px rgba(245,174,83,.11);
+  border:1px solid rgba(245,174,83,.14);
+  min-height: 140px;
+  display:none;
+  animation:fadein .5s;
+}
+.track-detail-content.show {
+  display:block;
+}
+@keyframes fadein {
+  from { opacity:0; transform:translateY(25px);}
+  to   { opacity:1; transform:translateY(0);}
+}
+@media (max-width: 1100px) {
+  .track-detail-layout {flex-direction:column;gap:14px;}
+  .track-detail-left,.track-detail-right{max-width:100vw;}
+  .track-detail-left{margin:22px 0 0 0;}
+  .track-detail-right{margin:10px 0 0 0;}
+}
+</style>
+</head>
+<body>
+<div class="space-background" aria-hidden="true"><div class="deep-space-gradient"></div><div class="nebula nebula1"></div><div class="nebula nebula2"></div><div class="nebula nebula3"></div></div>
+<canvas id="confetti"></canvas>
+<div class="header" id="mainHeader" style="display:none"><div class="title">MMHSians Career Pathways</div><div class="navlinks"><button class="nav-btn" onclick="navigate('dashboard')">Home</button></div></div>
+<div id="page-welcome" class="page show welcome"><div><div class="logo-icon"><i class="fas fa-graduation-cap"></i></div><h1>Welcome to MMHSians Career Pathway</h1><div class="intro">A tool to explore career possibilities. Discover strengths, take quizzes, find Philippine colleges tailored to careers, and read alumni stories.</div><div style="margin-top:18px;text-align:center"><button id="enterBtn" class="cta-large">Enter</button></div></div></div>
+<div id="page-dashboard" class="page"><div class="panel"><h2>Your Future Starts Here</h2><div class="cards"><div class="card" id="card-tracks"><i class="fas fa-rocket"></i><h3>Explore Tracks</h3><p>Academic vs TVL — choose your track</p><div style="margin-top:auto"><button class="nav-btn" onclick="navigate('tracks')">View Tracks</button></div></div><div class="card" id="card-careerquiz"><i class="fas fa-question-circle"></i><h3>Career Quiz</h3><p>Take a multiple-choice quiz and get a career suggestion</p><div style="margin-top:auto"><button class="nav-btn" onclick="startCareerQuiz()">Start Quiz</button><button class="nav-btn" onclick="showCareerSelectionPage()">Career-Specific Quiz</button></div></div><div class="card" id="card-colleges"><i class="fas fa-university"></i><h3>College Finder</h3><p>Find Philippine universities by career</p><div style="margin-top:auto"><button class="nav-btn" onclick="navigate('colleges')">Find Colleges</button></div></div><div class="card" id="card-alumni"><i class="fas fa-users"></i><h3>Alumni Stories</h3><p>Read alumni journeys and advice</p><div style="margin-top:auto"><button class="nav-btn" onclick="navigate('alumni')">Read Stories</button></div></div></div></div></div>
+<div id="page-tracks" class="page"><div class="panel"><h2>Choose Your Track</h2><div class="rockets"><div class="rocket-card"><div class="rocket-top"><div class="rocket-glow"><i class="fas fa-graduation-cap"></i></div><div><div class="rocket-title">Academic Track</div><div style="font-size:15px;color:#ddd;margin-top:10px;max-width:380px">For learners aiming for university degrees (STEM, ABM, HUMSS, GAS).</div></div></div><div class="rocket-info" id="academicInfo"></div><div class="rocket-actions"><button class="rocket-cta primary" onclick="openTrackDetail('academic')">Learn More</button></div></div><div class="rocket-card"><div class="rocket-top"><div class="rocket-glow"><i class="fas fa-tools"></i></div><div><div class="rocket-title">TVL Track</div><div style="font-size:15px;color:#ddd;margin-top:20px;max-width:380px">Technical-Vocational-Livelihood for hands-on skills.</div></div></div><div class="rocket-info" id="tvlInfo"></div><div class="rocket-actions"><button class="rocket-cta primary" onclick="openTrackDetail('tvl')">Learn More</button></div></div></div><div style="margin-top:18px;text-align:center"><button id="btnTrackQuizStart" class="cta-large">Take Track Assessment Quiz</button></div></div></div>
+<div id="page-track-detail" class="page"><div class="panel"><h2 id="trackDetailTitle">Track Details</h2>
+  <div class="track-detail-layout">
+    <div class="track-detail-left">
+      <div id="trackDetailColumns"></div>
+    </div>
+    <div class="track-detail-right">
+      <div id="trackDetailContent" class="track-detail-content"></div>
+    </div>
+  </div>
+  <div style="margin-top:16px;text-align:center"><button class="nav-btn" onclick="navigate('tracks')">Back to Tracks</button></div>
+</div></div>
+<div id="page-track-quiz" class="page"><div class="panel quiz-panel"><h2>Track Quiz — 20 Quick Flashcards</h2><div class="flashcard" id="trackFlashcard"><div class="q" id="trackQtext">Question will appear here</div><div class="progress" id="trackProgress">0 / 20</div><div style="display:flex;justify-content:center;"><div class="yn-controls"><button id="btnTrackYes" class="yn-yes quiz-pill ripple">Yes</button><button id="btnTrackNo" class="yn-no quiz-pill ripple">No</button></div></div><div id="trackExtra" style="margin-top:14px;text-align:center;color:#dcdce8"></div><div id="trackResultPanel" class="result-panel" style="display:none"></div><div style="margin-top:12px;text-align:center"><button class="nav-btn" onclick="navigate('dashboard')">Back to Dashboard</button></div></div></div></div>
+<div id="page-career-quiz" class="page"><div class="panel"><h2>Career Quiz</h2><div id="careerFlashcard" class="flashcard" style="max-width:920px;margin:0 auto"><div class="q" id="careerQtext">Question</div><div id="careerChoices" style="margin-top:12px"></div><div style="margin-top:12px;text-align:center"><button class="nav-btn" id="careerPreview">Preview</button><button class="nav-btn" onclick="showCareerSelectionPage()" style="margin-left:8px">Career-Specific Quiz</button><button class="nav-btn" onclick="navigate('dashboard')" style="margin-left:8px">Back to Dashboard</button></div></div></div></div>
+<div id="page-career-specific-quiz" class="page"><div class="panel quiz-panel"><h2 id="careerSpecificTitle">Career-Specific Quiz: Select a Path</h2><div class="flashcard" id="careerSpecificFlashcard">
+    <div id="careerSpecificSelectionWrapper">
+        <div style="color:#dcdce8;margin-bottom:20px;text-align:center">Select a career below to take a specialized quiz and check your alignment.</div>
+        <div class="career-grid" id="careerSpecificSelection">
+            </div>
+    </div>
+    <div id="careerSpecificQuizContent" style="display:none;">
+        <div class="q" id="careerSpecificQtext">Question will appear here</div>
+        <div class="progress" id="careerSpecificProgress">0 / 5</div>
+        <div id="careerSpecificChoices" style="margin-top:12px"></div>
+    </div>
+    <div style="margin-top:20px;text-align:center"><button class="nav-btn" onclick="navigate('dashboard')">Back to Dashboard</button></div>
+</div></div></div>
+<div id="page-colleges" class="page"><div class="panel"><h2>College Finder</h2><div style="color:#dcdce8;margin-bottom:30px;text-align:center">Choose a career to view Philippine colleges/universities that specialize in that field. Each career opens a separate page.</div><div class="career-grid" id="careerGrid"></div></div></div>
+<div id="page-career-colleges" class="page"><div class="panel career-panel"><h2 id="careerPageTitle">Career — Colleges</h2><div class="school-grid" id="careerCollegesWrap" style="margin-top:20px"></div><div style="text-align:center;margin-top:20px"><button class="nav-btn" onclick="navigate('colleges')">Back to Careers</button></div></div></div>
+<div id="page-university-detail" class="page"><div class="panel university-detail"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><div class="university-logo-large" id="universityLogoLarge">UP</div><div><h2 id="universityName">University Name</h2><p id="universityLocation">Location and basic info</p><div class="university-location" id="universityLocationDetail"><i class="fas fa-map-marker-alt"></i><span>Location details will appear here</span></div></div></div><div class="detail-section"><h3>Available Programs</h3><div class="programs-list" id="universityPrograms"></div></div><div class="detail-section"><h3>Admission Requirements</h3><p id="universityAdmission">Information about admission process...</p></div><div class="detail-section"><h3>Campus Life & Facilities</h3><p id="universityCampus">Details about campus facilities and student life...</p></div><div style="text-align:center;margin-top:20px"><button class="nav-btn" onclick="goBackToCareerColleges()">Back to Colleges</button></div></div></div>
+<div id="page-alumni" class="page"><div class="panel"><h2>Alumni Stories</h2><div style="color:#ddd;margin-bottom:12px">Use the arrows to flip through the alumni book pages.</div><div class="alumni-wrap"><div class="alumni-track" id="alumniTrack"></div></div><div class="alumni-controls" style="margin-top:20px"><button class="arrow-btn" id="alPrev">◀</button><button class="arrow-btn" id="alNext">▶</button></div></div></div>
+<div id="modalRoot" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;z-index:7000"></div>
+<script>
+const trackFlashcards=[{q:"Do you enjoy working with your hands and tools?",tvl:true,strand:"Industrial Arts"},{q:"Do you prefer classroom lectures and theoretical subjects?",tvl:false,strand:"Academic"},{q:"Would you choose practical vocational training over long university study?",tvl:true,strand:"General TVL"},{q:"Do you enjoy math and science subjects?",tvl:false,strand:"STEM"},{q:"Would you like to take industry certificates or short courses?",tvl:true,strand:"General TVL"},{q:"Are you motivated by research and long-term study?",tvl:false,strand:"Academic"},{q:"Do you enjoy cookery or hospitality tasks?",tvl:true,strand:"Home Economics"},{q:"Would you prefer pursuing an engineering degree?",tvl:false,strand:"STEM"},{q:"Do you like tinkering with machines or electronics?",tvl:true,strand:"ICT"},{q:"Are you preparing for university admission exams?",tvl:false,strand:"Academic"},{q:"Would you prefer to learn a trade that can get you a job right away?",tvl:true,strand:"General TVL"},{q:"Do you enjoy academic competitions and projects?",tvl:false,strand:"Academic"},{q:"Would you pursue technical-vocational certificates after SHS?",tvl:true,strand:"General TVL"},{q:"Do you enjoy theoretical classes and essays?",tvl:false,strand:"HUMSS"},{q:"Do you prefer hands-on tasks in a workshop?",tvl:true,strand:"Industrial Arts"},{q:"Do you plan to pursue a bachelor's degree at university?",tvl:false,strand:"Academic"},{q:"Do you like creating products and selling them (entrepreneurship)?",tvl:true,strand:"Home Economics"},{q:"Do you enjoy preparing for professions like medicine?",tvl:false,strand:"STEM"},{q:"Are you drawn to digital/ICT hardware work?",tvl:true,strand:"ICT"},{q:"Do you feel comfortable with heavy reading and study?",tvl:false,strand:"Academic"}];
+const trackToCareers={academic:{STEM:["Engineering","Medicine & Healthcare","Aerospace","Computer Science"],ABM:["Business Administration","Accountancy"],HUMSS:["Mass Communication","Education"],GAS:["Architecture","Fine Arts & Design"]},tvl:{ICT:["Computer Science"],"Home Economics":["Tourism & Hospitality Management","Nursing"],"Industrial Arts":["Engineering","Aerospace"],"Agri-Fishery Arts":["Agriculture"],"General TVL":["Police & Military"]}};
+const careerQuizData=[{q:"Which activity excites you most?",choices:[{k:"computer-science",t:"Building apps and coding solutions"},{k:"engineering",t:"Designing and building structures/machines"},{k:"business",t:"Managing projects and leading teams"},{k:"fine-arts",t:"Creating visual art and designs"}]},{q:"What work environment appeals to you?",choices:[{k:"medicine",t:"Hospital/clinic helping patients"},{k:"tourism",t:"Travel and hospitality industry"},{k:"mass-comm",t:"Media studios and newsrooms"},{k:"education",t:"Classrooms and mentoring students"}]},{q:"Which subject did you enjoy most in school?",choices:[{k:"architecture",t:"Art, technical drawing, and design"},{k:"accountancy",t:"Mathematics and financial analysis"},{k:"nursing",t:"Biology and health sciences"},{k:"aerospace",t:"Physics and advanced mathematics"}]},{q:"What type of daily tasks would you prefer?",choices:[{k:"police-military",t:"Maintaining order and public safety"},{k:"computer-science",t:"Solving complex logical problems"},{k:"business",t:"Negotiating and strategic planning"},{k:"fine-arts",t:"Creative design and artistic expression"}]},{q:"Which motivation drives you most?",choices:[{k:"engineering",t:"Solving technical and practical problems"},{k:"medicine",t:"Saving lives and caring for people"},{k:"tourism",t:"Creating memorable experiences for others"},{k:"accountancy",t:"Organizing finances and ensuring accuracy"}]},{q:"How do you prefer to work?",choices:[{k:"computer-science",t:"Independently on technical projects"},{k:"education",t:"Collaboratively with groups of people"},{k:"business",t:"Leading teams toward common goals"},{k:"mass-comm",t:"Communicating ideas to large audiences"}]},{q:"What kind of impact do you want to make?",choices:[{k:"medicine",t:"Direct impact on individual health and wellness"},{k:"engineering",t:"Building infrastructure that serves communities"},{k:"education",t:"Shaping young minds and future generations"},{k:"architecture",t:"Designing spaces that improve quality of life"}]},{q:"Which skill set interests you most?",choices:[{k:"nursing",t:"Patient care and medical procedures"},{k:"aerospace",t:"Advanced engineering and space technology"},{k:"fine-arts",t:"Creative expression and visual communication"},{k:"police-military",t:"Leadership, discipline, and public service"}]},{q:"What type of challenges excite you?",choices:[{k:"computer-science",t:"Complex algorithms and system optimization"},{k:"business",t:"Market analysis and strategic decision-making"},{k:"tourism",t:"Cultural exchange and service excellence"},{k:"mass-comm",t:"Storytelling and information dissemination"}]},{q:"Which work schedule appeals to you?",choices:[{k:"accountancy",t:"Regular business hours with seasonal peaks"},{k:"nursing",t:"Shift work in healthcare settings"},{k:"education",t:"Academic calendar with summers off"},{k:"engineering",t:"Project-based with flexible deadlines"}]},{q:"What type of learning do you prefer?",choices:[{k:"medicine",t:"Continuous learning about human health"},{k:"computer-science",t:"Staying updated with latest technology"},{k:"fine-arts",t:"Exploring new artistic techniques and styles"},{k:"architecture",t:"Studying design trends and building codes"}]},{q:"Which work outcome satisfies you most?",choices:[{k:"engineering",t:"Seeing your designs built and functioning"},{k:"education",t:"Watching students succeed and grow"},{k:"business",t:"Achieving financial and strategic goals"},{k:"tourism",t:"Creating happy memories for travelers"}]},{q:"What type of responsibility do you want?",choices:[{k:"police-military",t:"Protecting and serving the community"},{k:"medicine",t:"Being responsible for patient outcomes"},{k:"aerospace",t:"Working on critical safety systems"},{k:"mass-comm",t:"Informing the public accurately and ethically"}]},{q:"Which work tools/technology interest you?",choices:[{k:"computer-science",t:"Programming languages and software engineering"},{k:"architecture",t:"CAD software and drafting tools"},{k:"nursing",t:"Medical equipment and patient monitoring systems"},{k:"business",t:"Financial modeling and project management software"}]}];
+
+// --- Alumni Data and Functions (UPDATED FOR PAGE TURN) ---
+const alumniData=[
+  {name:"ALEXIS L. BAUTISTA",job:"Area Sales Manager",batch:"MMHS ALUMNI",quote:"Success is never achieved alone—you must work as a team. Collaboration and hard work are essential to reach your dreams and achieve your goals in life..",img:"https://scontent.fcrk2-4.fna.fbcdn.net/v/t39.30808-6/437892431_1623470738401530_856168293654496036_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGpOemMouxQZ1j7X1txPNmxoyzM4mKbGtmjLMziYpsa2ah80XmgOUo0wq4s1PoySXuGr8NZ3zz-uz1fbtzB9pYM&_nc_ohc=2_6lmhnkQ4kQ7kNvwHU-9RC&_nc_oc=Adm2SYh_ORwbtMvF80v5qi1C07tPqdZ6zcLqe2gs0RM9ABrRbcuJPwyLjXZR65ZwXFg&_nc_zt=23&_nc_ht=scontent.fcrk2-4.fna&_nc_gid=wj42xdMFZjFc7fw6YgSeyQ&oh=00_Afc1azq0-9ReKvA-vD_E0FjbiQHe01uEXWsYJj4Lc9jn7g&oe=69090297"},
+  {name:"ROMELLA R. BAITLON",job:"HR Manager",batch:"MMHS ALUMNI",quote:"The best and most important lessons in life are learned through difficulty. Ease, comfort, and convenience are very bad teachers.",img:"https://scontent.fcrk3-2.fna.fbcdn.net/v/t39.30808-6/555453967_122186879954544443_2396522024394003670_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGCK3cyC3kzjdFfQ9gakqu3ns6Z5vqdQhmezpnm-p1CGT7Jd7hTuds07cmSwTKbYBFhkx2pTJrgdTv6ShaY6cwH&_nc_ohc=nBB6YCVO0ygQ7kNvwG-pSVB&_nc_oc=AdmNvmw734pMyBZ4ryL9tmUtzWJ9WiXimMjFMRdDCsCk6_yKNQUTXBI5d1K-aidITBE&_nc_zt=23&_nc_ht=scontent.fcrk3-2.fna&_nc_gid=aVSfHlNYyXr83BnJsFWsIQ&oh=00_AfeM307RcUHNEMfVrYzD3uVD58BVyysvCPBvDUTsYcWTrA&oe=6908EE75"},
+  {name:"FRITZIE ROBLES",job:"Teacher",batch:"MMHS ALUMNI",quote:"What others can do, why can’t I?",img:"https://scontent.fcrk4-1.fna.fbcdn.net/v/t39.30808-6/461172713_8646555192032403_580559387753182060_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeFe53kjitPiVkkFN5MzTwjLIgOJWfTYFcYiA4lZ9NgVxqFjCBCsMgzA9AuCBdIAU-jwlaYYgHq73rqtzYEtF380&_nc_ohc=jnmyIfhaw7kQ7kNvwEUzBEX&_nc_oc=AdkrjH-D9z2gxF0VnQiBKpkwEKSMZGZLe6_56Vq7GA5LuKoCpcDPDqvYVWEMv_ejqdU&_nc_zt=23&_nc_ht=scontent.fcrk4-1.fna&_nc_gid=LtZmVcKvJ_N9YSCMyMA6RA&oh=00_AfcgzVVqhIN74Pm7Earvxip8lpLkOZwxG7sCEjMA6mjp_Q&oe=6908EC3A"},
+  {name:"NAZIE DULNUAN",job:"Teacher",batch:"ALUMNI MMHS",quote:"Believe in yourself, work for it, until you can finally achieve it.",img:"https://scontent.fcrk4-2.fna.fbcdn.net/v/t39.30808-6/329594326_878216996563601_1726122121601862153_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeE7RhbOs2o58mamEBsjV688Yz8Cov4m6VdjPwKi_ibpV7-epkMVF-SWsqLVhHcjm81AnPhJa9gNWlCfZwBl9AhZ&_nc_ohc=h6E091kXidcQ7kNvwHON-8V&_nc_oc=Adkkni_xytmLSYTuPLSolvmkPYXRfEF4HpIyUOl9NFUdaaRcx9ghKkhDWoysVrZTy40&_nc_zt=23&_nc_ht=scontent.fcrk4-2.fna&_nc_gid=g1il9Ui82jih55DSVW7U1A&oh=00_AffLYp48N2duabHf38hAHlxzSlTD0hOmJNc_LFYoZbmalw&oe=69090B10"},
+  {name:"Amir Abdullah Albaran Novilla",job:"Teacher",batch:"MMHS ALUMNI",quote:"There is no magic in life by Sir Engr. Briccio B. Pascual.",img:"https://scontent.fcrk2-2.fna.fbcdn.net/v/t39.30808-6/533641036_2259313114507360_6887618689537677267_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeFx3tf5kLVErx-72z2_TzPU0jmple9yVJXSOamV73JUlV0HM6gBOKAld1iEWfgpgNvkJfwoTHSSUEC6vhJtQlaG&_nc_ohc=7SGL3kBz2dMQ7kNvwE52HEE&_nc_oc=Adn-peVnXv4q-g-l4Lq5EdrVs_OGyDTbqpZ-kwl1SbqdwIN4scxxW8-AShSZY-J999k&_nc_zt=23&_nc_ht=scontent.fcrk2-2.fna&_nc_gid=NeB29DmtMxIH0lMsWdvd3g&oh=00_AffPemq4HFdCsPnYiquguRuAFFMuHXgOavniV0-8gwVjUw&oe=6908D772"}
+];
+
+let alumniIndex=0;
+
+function populateAlumni(){
+  const track=document.getElementById('alumniTrack');
+  if (!track) return;
+  // Each card is now a layer in the stack, only the active one is visible
+  track.innerHTML=alumniData.map((d, i) =>
+    `<div class="alumni-card ${i === 0 ? 'active-page' : ''}" data-index="${i}">
+      <img src="${d.img}" alt="${d.name}" style="height:280px; object-fit:cover; border-radius:10px;">
+      <p style="font-size:16px;color:#ddd;line-height:1.6; flex-grow:1; margin-top:10px">${d.quote}</p>
+      <div style="margin-top:auto; padding:0 8px 10px;">
+        <h3 style="margin-top:10px">${d.name}</h3>
+        <p style="color:#F5AE53;font-weight:600;margin-bottom:1px">${d.job}</p>
+        <p style="font-size:14px;color:#aaa">${d.batch}</p>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function turnPage(direction) {
+    const track = document.getElementById('alumniTrack');
+    const oldIndex = alumniIndex;
+    let newIndex;
+    
+    // Disable controls during animation
+    const prevBtn = document.getElementById('alPrev');
+    const nextBtn = document.getElementById('alNext');
+    prevBtn.disabled = true;
+    nextBtn.disabled = true;
+
+    if (direction === 'next') {
+        newIndex = (oldIndex + 1) % alumniData.length;
+    } else {
+        newIndex = (oldIndex - 1 + alumniData.length) % alumniData.length;
+    }
+
+    if (newIndex === oldIndex) { // Should not happen but as safeguard
+      prevBtn.disabled = false;
+      nextBtn.disabled = false;
+      return;
+    }
+
+    const oldCard = track.querySelector(`.alumni-card[data-index="${oldIndex}"]`);
+    const newCard = track.querySelector(`.alumni-card[data-index="${newIndex}"]`);
+
+    if (!oldCard || !newCard) return;
+
+    // 1. Start the flip animation on the old card
+    oldCard.classList.remove('active-page');
+    if (direction === 'next') {
+        oldCard.classList.add('flip-out-next');
+    } else {
+        oldCard.classList.add('flip-out-prev');
+    }
+
+    // 2. Update index immediately
+    alumniIndex = newIndex;
+
+    // 3. After the transition completes (0.8s), reset the old card and activate the new one
+    setTimeout(() => {
+        // Reset old card to hidden state (ready for next turn)
+        oldCard.classList.remove('flip-out-next', 'flip-out-prev');
+        // Activate new card
+        newCard.classList.add('active-page');
+        
+        // Re-enable controls
+        prevBtn.disabled = false;
+        nextBtn.disabled = false;
+    }, 800); // Must match CSS transition duration
+}
+
+function alumniPrev() {
+    turnPage('prev');
+}
+
+function alumniNext() {
+    turnPage('next');
+}
+// --- End Alumni Data and Functions ---
+
+
+let currentTrackQuizQ=0;
+let trackQuizScore={academic:0,tvl:0};
+
+function startTrackQuiz(){
+  currentTrackQuizQ=0;
+  trackQuizScore={academic:0,tvl:0};
+  navigate('track-quiz');
+  showTrackQuizQ();
+}
+function showTrackQuizQ(){
+  if(currentTrackQuizQ>=trackFlashcards.length){showTrackResults();return}
+  document.getElementById('trackQtext').textContent=trackFlashcards[currentTrackQuizQ].q;
+  document.getElementById('trackProgress').textContent=`${currentTrackQuizQ+1} / ${trackFlashcards.length}`;
+  document.getElementById('trackExtra').textContent=''; // FIX: Removed Strand Hint
+  document.getElementById('btnTrackYes').style.display='inline-block';
+  document.getElementById('btnTrackNo').style.display='inline-block';
+  document.getElementById('trackResultPanel').style.display='none';
+}
+function trackAnswer(answer){
+  const card=trackFlashcards[currentTrackQuizQ];
+  const isTVL=card.tvl;
+  const isYes=(answer==='yes');
+  if(isYes){
+    if(isTVL)trackQuizScore.tvl++;else trackQuizScore.academic++;
+  }else{
+    if(isTVL)trackQuizScore.academic++;else trackQuizScore.tvl++;
+  }
+  currentTrackQuizQ++;
+  setTimeout(showTrackQuizQ,400);
+}
+function showTrackResults(){
+  const resultPanel=document.getElementById('trackResultPanel');
+  const totalQuestions=trackFlashcards.length;
+  let recommendation='';
+  let trackTitle='';
+  let trackKey='';
+  if(trackQuizScore.academic>trackQuizScore.tvl){
+    trackTitle='Academic Track (Arts, Sciences, Business)';
+    trackKey='academic';
+    recommendation=`Based on your responses, you show a strong inclination towards the **Academic Track** (${trackQuizScore.academic} points vs ${trackQuizScore.tvl} for TVL). Focus on building a strong foundation for university study.`;
+  }else if(trackQuizScore.tvl>trackQuizScore.academic){
+    trackTitle='TVL Track (Technical-Vocational-Livelihood)';
+    trackKey='tvl';
+    recommendation=`Based on your responses, you show a strong inclination towards the **TVL Track** (${trackQuizScore.tvl} points vs ${trackQuizScore.academic} for Academic). This path is excellent for hands-on skills and immediate employment or further specialized training.`;
+  }else{
+    trackTitle='General Academic/Flexible Path';
+    trackKey='academic';
+    recommendation=`Your scores are equal (${trackQuizScore.academic} points each). You have the flexibility for either the Academic or TVL track. We recommend exploring the **General Academic Strand (GAS)** or looking closely at the specific TVL specializations that interest you.`;
+  }
+  resultPanel.innerHTML=`<h3>Your Result: ${trackTitle}</h3><p style="margin-top:10px">${recommendation}</p><button class="rocket-cta primary" style="margin-top:15px;" onclick="openTrackDetail('${trackKey}')">View Recommended Careers</button>`;
+  resultPanel.style.display='block';
+  document.getElementById('btnTrackYes').style.display='none';
+  document.getElementById('btnTrackNo').style.display='none';
+  document.getElementById('trackQtext').textContent='Quiz Complete!';
+  document.getElementById('trackExtra').textContent='';
+}
+
+const trackDetailData={
+  academic:{
+    title:'Academic Track Overview',
+    overview:'Prepares students for college degrees. It offers four main strands: **STEM** (Science, Technology, Engineering, Math), **ABM** (Accountancy, Business, Management), **HUMSS** (Humanities, Social Sciences), and **GAS** (General Academic Strand).',
+    columns:[
+      {id:'col_stem',icon:'fas fa-atom',title:'STEM',content:'Focuses on pure sciences, mathematics, and prepares you for careers in engineering, medicine, and IT. High level of critical thinking and analytical skills needed.'},
+      {id:'col_abm',icon:'fas fa-chart-line',title:'ABM',content:'Concentrates on business concepts, financial management, and organizational leadership. Ideal for future accountants, business managers, and entrepreneurs.'},
+      {id:'col_humss',icon:'fas fa-gavel',title:'HUMSS',content:'Explores human behavior, literature, politics, and sociology. Best for future lawyers, journalists, educators, and social workers.'},
+      {id:'col_gas',icon:'fas fa-palette',title:'GAS',content:'A flexible strand for students who are still undecided or want a mix of subjects. Good for degrees in architecture, fine arts, and liberal arts.'}
+    ]
+  },
+  tvl:{
+    title:'TVL Track Overview',
+    overview:'The Technical-Vocational-Livelihood Track develops technical skills for immediate employment or further technical training. It focuses on hands-on application and industry readiness. Main strands include ICT, Home Economics, and Industrial Arts.',
+    columns:[
+      {id:'col_ict',icon:'fas fa-laptop-code',title:'ICT (Information and Communications Technology)',content:'Specializations: Computer Programming, Technical Drafting, Animation. Prepares students for careers in IT support, digital design, and software development.'},
+      {id:'col_he',icon:'fas fa-utensils',title:'Home Economics (HE)',content:'Specializations: Cookery, Bread & Pastry Production, Dressmaking, Tourism/Hospitality. Leads to careers in culinary arts, hospitality management, and entrepreneurship.'},
+      {id:'col_ia',icon:'fas fa-wrench',title:'Industrial Arts (IA)',content:'Specializations: Automotive Servicing, Electrical Installation, Electronics. Trains students for technical jobs in engineering fields, construction, and maintenance.'},
+      {id:'col_afa',icon:'fas fa-seedling',title:'Agri-Fishery Arts (AFA)',content:'Focuses on farming, crop production, and fishery activities. Prepares students for careers in sustainable agriculture and food production management.'}
+    ]
+  }
+};
+function openTrackDetail(trackKey){
+  const data=trackDetailData[trackKey];
+  if(!data)return;
+  document.getElementById('trackDetailTitle').textContent=data.title;
+  document.getElementById('trackDetailContent').innerHTML=`<h3 style="color:#F5AE53;margin-bottom:12px;font-weight:600">Overview</h3><p>${data.overview}</p>`;
+  document.getElementById('trackDetailContent').classList.add('show');
+  const columnsContainer=document.getElementById('trackDetailColumns');
+  columnsContainer.innerHTML=data.columns.map(col=>
+    `<div class="track-col" onclick="showTrackColumn('${trackKey}','${col.id}')">
+      <i class="${col.icon} icon"></i><strong>${col.title}</strong>
+    </div>`
+  ).join('');
+  navigate('track-detail');
+}
+function showTrackColumn(trackKey,colId){
+  const data=trackDetailData[trackKey].columns.find(c=>c.id===colId);
+  const contentEl=document.getElementById('trackDetailContent');
+  const allCols=document.querySelectorAll('#trackDetailColumns .track-col');
+  allCols.forEach(col=>col.classList.remove('active'));
+  document.querySelector(`#trackDetailColumns .track-col[onclick="showTrackColumn('${trackKey}','${colId}')"]`).classList.add('active');
+
+  let html=`<h3 style="color:#F5AE53;margin-bottom:12px;font-weight:600">${data.title}</h3><p>${data.content}</p>`;
+  const careers=trackToCareers[trackKey][data.title.replace(/\s\(.*\)/g,'').replace(' (HE)','').replace(' (IA)','')]; // Minor cleanup for key matching
+  if(careers){
+    html+=`<h3 style="color:#F5AE53;margin-top:20px;margin-bottom:12px;font-weight:600">Potential Careers</h3><p>• ${careers.join(' • ')}</p>`;
+  }
+  contentEl.innerHTML=html;
+  contentEl.classList.remove('show');
+  void contentEl.offsetWidth; // Trigger reflow to restart animation
+  contentEl.classList.add('show');
+}
+function populateTrackInfos(){
+  document.getElementById('academicInfo').innerHTML=`
+    <ul style="padding-left:20px;margin-top:10px;font-size:15px">
+      <li>**Strands**: STEM, ABM, HUMSS, GAS</li>
+      <li>**Focus**: Higher education readiness</li>
+      <li>**Outcome**: College/University degree</li>
+    </ul>
+  `;
+  document.getElementById('tvlInfo').innerHTML=`
+    <ul style="padding-left:20px;margin-top:10px;font-size:15px">
+      <li>**Strands**: ICT, Home Economics, Industrial Arts, Agri-Fishery</li>
+      <li>**Focus**: Job-ready, technical skills</li>
+      <li>**Outcome**: National Certification (NC) and employment</li>
+    </ul>
+  `;
+}
+
+let careerQuizIndex=0;
+let careerScores={};
+
+function startCareerQuiz(){
+  careerQuizIndex=0;
+  careerScores={};
+  navigate('career-quiz');
+  showCareerQuizQ();
+}
+
+function showCareerQuizQ(){
+  if(careerQuizIndex>=careerQuizData.length){showCareerResults();return}
+  document.getElementById('careerQtext').textContent=`Q${careerQuizIndex+1}: ${careerQuizData[careerQuizIndex].q}`;
+  const choicesContainer=document.getElementById('careerChoices');
+  choicesContainer.innerHTML=careerQuizData[careerQuizIndex].choices.map((choice,index)=>
+    `<div class="choice" onclick="selectCareerChoice('${choice.k}')">${choice.t}</div>`
+  ).join('');
+}
+function selectCareerChoice(key){
+  careerScores[key]=(careerScores[key]||0)+1;
+  careerQuizIndex++;
+  setTimeout(showCareerQuizQ,300);
+}
+function showCareerResults(){
+  const result=Object.entries(careerScores).sort((a,b)=>b[1]-a[1]);
+  const topCareer=result[0][0].split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+  document.getElementById('careerQtext').textContent=`Quiz Complete!`;
+  document.getElementById('careerChoices').innerHTML=`
+    <div class="result-panel">
+      <h3>Your Top Career Match: ${topCareer}</h3>
+      <p style="margin-top:10px;font-size:1.05rem">Based on your answers, your top matches are:</p>
+      <ul style="list-style:none;padding:0;margin-top:10px;font-size:1rem;color:#DEDEDE">
+        ${result.slice(0,3).map(([key,score])=>`<li>**${key.split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ')}**: ${score} votes</li>`).join('')}
+      </ul>
+      <p style="margin-top:15px;color:#F5AE53;font-weight:600">Explore more about this career in the College Finder.</p>
+    </div>
+  `;
+  document.getElementById('careerPreview').textContent=`View ${topCareer} Colleges`;
+  document.getElementById('careerPreview').setAttribute('onclick',`viewCareerColleges('${topCareer}')`);
+}
+
+// --- Career Specific Quiz Data and Logic (EXPANDED) ---
+
+const careerList=['Engineering','Medicine & Healthcare','Computer Science','Business Administration','Accountancy','Mass Communication','Education','Architecture','Fine Arts & Design','Tourism & Hospitality Management','Nursing','Aerospace','Police & Military','Agriculture'];
+const careerIconMap={Engineering:'fa-industry',Medicine:'fa-hospital',Computer:'fa-laptop-code',Business:'fa-briefcase',Accountancy:'fa-calculator',Mass:'fa-microphone',Education:'fa-chalkboard-teacher',Architecture:'fa-drafting-compass',Fine:'fa-palette',Tourism:'fa-plane-departure',Nursing:'fa-user-nurse',Aerospace:'fa-rocket',Police:'fa-shield-alt',Agriculture:'fa-seedling'};
+
+const careerSpecificQuizData = {
+    'Computer Science': [
+        { q: 'Do you enjoy solving logic puzzles or complex riddles?', options: ['Yes, very much', 'Sometimes', 'Not really'] },
+        { q: 'Are you interested in learning programming languages (e.g., Python, JavaScript)?', options: ['Highly interested', 'Mildly interested', 'Not interested'] },
+        { q: 'Do you spend time exploring how software applications or games are built?', options: ['Often', 'Rarely', 'Never'] },
+        { q: 'How do you feel about working on a problem that requires hours of focused debugging?', options: ['Excited by the challenge', 'Neutral, as long as I solve it', 'Frustrated and easily give up'] },
+        { q: 'Which is more appealing: designing a beautiful interface or optimizing the code behind it?', options: ['Optimizing the code (back-end)', 'Designing the interface (front-end)', 'Both equally'] },
+    ],
+    'Engineering': [
+        { q: 'Do you enjoy designing and building models from raw materials?', options: ['Yes, very much', 'I prefer fixing things', 'Not really'] },
+        { q: 'Do you have a strong interest in physics, mechanics, or electrical systems?', options: ['Very strong interest', 'Mildly interested', 'Not interested'] },
+        { q: 'Do you pay attention to the structural integrity of bridges, buildings, and machines?', options: ['Always', 'Sometimes', 'Rarely'] },
+        { q: 'How comfortable are you with complex mathematical calculations and problem-solving?', options: ['Very comfortable', 'Moderately comfortable', 'Uncomfortable'] },
+        { q: 'Which project excites you more: developing a new renewable energy system or writing a detailed history book?', options: ['Energy System (Technical)', 'History Book (Academic)', 'Neither'] },
+    ],
+    'Medicine & Healthcare': [
+        { q: 'Are you comfortable with the sight of blood and bodily fluids?', options: ['Yes, it doesn\'t bother me', 'I can handle it', 'I get squeamish'] },
+        { q: 'Do you have a genuine desire to help and care for sick or injured people?', options: ['A strong passion', 'Yes, somewhat', 'Not particularly'] },
+        { q: 'Are you capable of maintaining focus and performance during highly stressful situations (e.g., emergencies)?', options: ['Yes, I remain calm', 'I get a bit stressed', 'I panic easily'] },
+        { q: 'How do you feel about memorizing vast amounts of biological and anatomical information?', options: ['I enjoy it and I\'m good at it', 'I find it challenging but necessary', 'I dislike heavy memorization'] },
+        { q: 'Which appeals more: diagnosing a patient\'s complex illness or managing the finances of a large hospital?', options: ['Diagnosing illness (Patient Care)', 'Managing finances (Business/Admin)', 'Neither'] },
+    ],
+    'Business Administration': [
+        { q: 'Do you enjoy taking the lead in group projects and organizing tasks?', options: ['Always', 'Sometimes', 'Rarely'] },
+        { q: 'Are you interested in topics like marketing, finance, or strategic planning?', options: ['Very interested', 'Mildly interested', 'Not interested'] },
+        { q: 'How do you feel about making decisions that impact others (e.g., profit, employment)?', options: ['Comfortable and responsible', 'Cautious but willing', 'Anxious and avoid it'] },
+        { q: 'Can you communicate complex ideas clearly and persuade others to your point of view?', options: ['Yes, I am persuasive', 'I can communicate clearly', 'I struggle with public speaking/persuasion'] },
+        { q: 'Which is more exciting: launching a new product to market or perfecting the technical details of the product?', options: ['Launching the product (Business)', 'Perfecting technical details (Engineering)', 'Neither'] },
+    ],
+    'Accountancy': [
+        { q: 'Do you find satisfaction in organizing, balancing, and ensuring records are perfectly accurate?', options: ['Yes, I love details and order', 'It\'s okay', 'I prefer flexibility over strict details'] },
+        { q: 'Are you strong in mathematics, especially algebra and financial math?', options: ['Very strong', 'Average', 'Weak'] },
+        { q: 'How do you handle repetitive tasks that require high levels of concentration?', options: ['I can focus for long periods', 'I get distracted sometimes', 'I find it boring and difficult'] },
+        { q: 'Do you enjoy studying tax laws and financial regulations?', options: ['Yes, finding loopholes/strategies is interesting', 'It\'s boring but necessary', 'No, I find it dull'] },
+        { q: 'Which appeals more: managing the budget for a company or writing creative content for the company?', options: ['Managing the budget (Accountancy)', 'Writing creative content (Mass Comm)', 'Neither'] },
+    ],
+    'Mass Communication': [
+        { q: 'Do you enjoy public speaking, presenting, or creating videos/podcasts?', options: ['Yes, I am a good communicator', 'I can do it but I\'m shy', 'I avoid being in the spotlight'] },
+        { q: 'Are you interested in current events, media ethics, and shaping public narratives?', options: ['Very interested in media and news', 'Mildly interested', 'Not interested'] },
+        { q: 'Do you have skills in writing, editing, or producing visual/audio content?', options: ['I have good skills in all', 'I am good at one area (e.g., writing)', 'I lack these creative skills'] },
+        { q: 'How do you feel about working in a fast-paced environment with tight deadlines?', options: ['I thrive under pressure', 'I can manage deadlines', 'I prefer a slow, steady pace'] },
+        { q: 'Which is more appealing: interviewing a prominent figure or performing complex scientific research?', options: ['Interviewing (Mass Comm)', 'Scientific Research (STEM)', 'Neither'] },
+    ],
+    'Education': [
+        { q: 'Do you feel comfortable explaining complex topics to others until they understand?', options: ['Yes, I am patient and clear', 'I can explain things', 'I get frustrated easily'] },
+        { q: 'Do you enjoy learning about psychology, human development, and pedagogy (teaching methods)?', options: ['Very interested', 'Mildly interested', 'Not interested'] },
+        { q: 'How do you handle situations where a student is not meeting expectations?', options: ['I patiently find new methods to help them', 'I follow standard procedures', 'I blame the student/system'] },
+        { q: 'Do you find satisfaction in seeing others learn and grow because of your guidance?', options: ['It is my main motivation', 'It is rewarding', 'I don\'t consider it important'] },
+        { q: 'Which appeals more: managing a classroom of students or managing a corporate office full of staff?', options: ['Managing a classroom', 'Managing a corporate office', 'Neither'] },
+    ],
+    'Architecture': [
+        { q: 'Do you enjoy drawing, sketching, and using technical drafting tools (CAD software)?', options: ['Yes, I love technical and artistic drawing', 'I am good at art', 'I dislike technical drawing'] },
+        { q: 'Are you interested in the intersection of art, history, and structural engineering?', options: ['Very interested in all three', 'I only like the design part', 'I only like the structural part'] },
+        { q: 'How do you feel about spending hours meticulously detailing a blueprint?', options: ['I find it engaging and rewarding', 'I find it necessary', 'I find it tedious'] },
+        { q: 'Which is more important to you: the aesthetic beauty of a building or its functionality and cost-efficiency?', options: ['Aesthetic Beauty', 'Functionality and Cost', 'Both equally'] },
+        { q: 'Which appeals more: designing a skyscraper or performing complex medical surgery?', options: ['Designing a skyscraper (Architecture)', 'Performing surgery (Medicine)', 'Neither'] },
+    ],
+    'Fine Arts & Design': [
+        { q: 'Do you spend your free time drawing, painting, sculpting, or creating digital art?', options: ['Yes, I am constantly creating', 'Sometimes, when inspired', 'Rarely'] },
+        { q: 'Do you follow art trends, design principles, and famous artists/designers?', options: ['Yes, I am immersed in art/design culture', 'Somewhat', 'No'] },
+        { q: 'How do you handle criticism of your creative work?', options: ['I use it to improve', 'I get defensive', 'I ignore it'] },
+        { q: 'Which is more appealing: working on a detailed, technical report or designing a logo and branding system?', options: ['Designing a logo (Creative)', 'Technical Report (Analytical)', 'Neither'] },
+        { q: 'Which appeals more: curating a museum exhibit or optimizing a business supply chain?', options: ['Curating an exhibit', 'Optimizing a supply chain', 'Neither'] },
+    ],
+    'Tourism & Hospitality Management': [
+        { q: 'Do you enjoy meeting new people, experiencing different cultures, and traveling?', options: ['Yes, I love cultural exchange and travel', 'I like meeting new people', 'I prefer familiar environments'] },
+        { q: 'Are you naturally cheerful, patient, and good at making guests/customers feel welcome?', options: ['Yes, excellent people skills', 'Good, but sometimes impatient', 'I am reserved'] },
+        { q: 'How do you handle complaints from difficult guests or clients?', options: ['I remain calm and solve the issue politely', 'I get annoyed but fix it', 'I pass the problem to someone else'] },
+        { q: 'Do you enjoy organizing events, tours, or managing hotel operations?', options: ['Yes, I am a great organizer', 'I can manage small tasks', 'I dislike organizing'] },
+        { q: 'Which appeals more: running a five-star hotel or working as a medical laboratory scientist?', options: ['Running a hotel (Hospitality)', 'Working in a lab (Healthcare)', 'Neither'] },
+    ],
+    'Nursing': [
+        { q: 'Are you highly patient, empathetic, and calm in difficult situations involving health crises?', options: ['Yes, I am very patient and empathetic', 'I am patient, but get stressed', 'I struggle to stay calm'] },
+        { q: 'Do you have a strong interest in human anatomy, physiology, and basic medical care procedures?', options: ['Very strong interest', 'Mildly interested', 'Not interested'] },
+        { q: 'How do you feel about working long shifts, including nights, weekends, and holidays?', options: ['I am willing and prepared for shift work', 'I prefer regular hours', 'I need a strict 9-5 schedule'] },
+        { q: 'Which appeals more: providing direct, hands-on care to patients or managing the administrative logistics of a medical office?', options: ['Direct Patient Care', 'Administrative Logistics', 'Neither'] },
+        { q: 'Which is more important: following the doctor\'s orders precisely or using your own judgment to adapt to a patient\'s immediate needs?', options: ['Following orders precisely', 'Using my own judgment/adaptability', 'Both equally'] },
+    ],
+    'Aerospace': [
+        { q: 'Are you fascinated by aircraft, spacecraft, and the mechanics of flight?', options: ['Yes, it\'s a passion', 'Mildly interested in engineering', 'Not really'] },
+        { q: 'Are you exceptionally strong in complex subjects like fluid dynamics, thermodynamics, and calculus?', options: ['Strong in all these subjects', 'I find them challenging', 'I dislike these subjects'] },
+        { q: 'How do you feel about working on projects where precision and safety are absolutely critical?', options: ['I thrive on high stakes and precision', 'I am cautious', 'I find it too much pressure'] },
+        { q: 'Do you enjoy tinkering with remote-controlled planes or modeling aircraft design?', options: ['Yes, I love hands-on aerospace projects', 'I prefer computer simulation', 'No, I prefer other hobbies'] },
+        { q: 'Which appeals more: designing a new commercial airplane wing or optimizing the marketing strategy for an airline?', options: ['Designing the wing (Technical)', 'Optimizing marketing (Business)', 'Neither'] },
+    ],
+    'Police & Military': [
+        { q: 'Do you feel a strong sense of duty to serve and protect your community or country?', options: ['Yes, this is my calling', 'It is an option', 'No, I prefer civilian life'] },
+        { q: 'How important is discipline, hierarchy, and following a strict chain of command to you?', options: ['Very important, I value structure', 'Somewhat important', 'I prefer flexibility and freedom'] },
+        { q: 'Are you physically fit and willing to undergo rigorous training and potentially dangerous assignments?', options: ['Yes, I welcome the challenge', 'I am willing to train', 'I prefer a safer job'] },
+        { q: 'Can you remain decisive and authoritative in chaotic or high-stress confrontational situations?', options: ['Yes, I am calm and decisive', 'I can be effective', 'I would hesitate'] },
+        { q: 'Which appeals more: leading a police patrol or managing a public school system?', options: ['Leading a police patrol (Service)', 'Managing a school (Education/Admin)', 'Neither'] },
+    ],
+    'Agriculture': [
+        { q: 'Do you enjoy working outdoors, potentially with plants, animals, or in a natural environment?', options: ['Yes, I love working with nature', 'I prefer a mix of indoor/outdoor', 'I prefer office work'] },
+        { q: 'Are you interested in topics like biology, ecology, soil science, or sustainable food production?', options: ['Very interested', 'Mildly interested', 'Not interested'] },
+        { q: 'How do you feel about physically demanding work, especially during harvest or planting seasons?', options: ['I am ready for physical work', 'I prefer less strenuous work', 'I avoid physical labor'] },
+        { q: 'Do you have an interest in using technology (e.g., drones, data analytics) to improve crop yield?', options: ['Yes, I am interested in modern farming tech', 'I prefer traditional methods', 'I am not interested in farming'] },
+        { q: 'Which appeals more: managing a large, high-tech farm or managing a specialized retail store?', options: ['Managing a farm (Agriculture)', 'Managing a retail store (Business)', 'Neither'] },
+    ],
+};
+
+let currentCareerSpecificQ = 0;
+let careerSpecificScore = 0;
+let currentQuizCareer = '';
+
+function showCareerSelectionPage() {
+    // Reset the container and show selection screen
+    document.getElementById('careerSpecificTitle').textContent = 'Career-Specific Quizzes: Select a Path';
+    document.getElementById('careerSpecificSelectionWrapper').style.display = 'block';
+    document.getElementById('careerSpecificQuizContent').style.display = 'none';
+
+    // Populate the grid using the full career list
+    const selectionGrid = document.getElementById('careerSpecificSelection');
+    
+    selectionGrid.innerHTML = careerList.map(career => {
+        const icon = careerIconMap[career.split(' ')[0]] || 'fa-question';
+        return `<div class="career-tile" onclick="startCareerSpecificQuiz('${career}')"><i class="fas ${icon}" style="font-size:32px;color:var(--accent1)"></i><div class="career-title">${career}</div></div>`;
+    }).join('');
+
+    navigate('career-specific-quiz');
+}
+
+function startCareerSpecificQuiz(career) {
+    const data = careerSpecificQuizData[career];
+    if (!data) {
+        alert(`Quiz data not found for ${career}.`);
+        return;
+    }
+    
+    currentQuizCareer = career;
+    currentCareerSpecificQ = 0;
+    careerSpecificScore = 0;
+    document.getElementById('careerSpecificTitle').textContent = `${career} Quiz`;
+    document.getElementById('careerSpecificSelectionWrapper').style.display = 'none';
+    document.getElementById('careerSpecificQuizContent').style.display = 'block';
+    
+    showCareerSpecificQuizQ();
+}
+
+function showCareerSpecificQuizQ() {
+    const data = careerSpecificQuizData[currentQuizCareer];
+    if (currentCareerSpecificQ >= data.length) {
+        showCareerSpecificResults();
+        return;
+    }
+    const qData = data[currentCareerSpecificQ];
+    
+    document.getElementById('careerSpecificQtext').textContent = qData.q;
+    document.getElementById('careerSpecificProgress').textContent = `${currentCareerSpecificQ + 1} / ${data.length}`;
+    
+    const choicesContainer = document.getElementById('careerSpecificChoices');
+    choicesContainer.innerHTML = qData.options.map((option, index) =>
+        `<div class="choice" onclick="selectCareerSpecificChoice(${index})">${option}</div>`
+    ).join('');
+}
+
+function selectCareerSpecificChoice(choiceIndex) {
+    // Scoring: 3 points for first option, 2 for second, 1 for third.
+    careerSpecificScore += (3 - choiceIndex); 
+    currentCareerSpecificQ++;
+    setTimeout(showCareerSpecificQuizQ, 300);
+}
+
+function showCareerSpecificResults() {
+    const data = careerSpecificQuizData[currentQuizCareer];
+    const maxScore = data.length * 3;
+    const percentage = Math.round((careerSpecificScore / maxScore) * 100);
+    let message = '';
+    
+    if (percentage >= 70) {
+        message = `You scored **${percentage}%**. Your strong interest and alignment with the required skills suggest **${currentQuizCareer}** is an excellent fit for you!`;
+    } else if (percentage >= 40) {
+        message = `You show good potential for **${currentQuizCareer}** with a score of **${percentage}%**. Focus on developing the core technical skills to boost your career prospects.`;
+    } else {
+        message = `You scored **${percentage}%**. You might want to re-evaluate if **${currentQuizCareer}** is the best path or explore other related careers.`;
+    }
+
+    document.getElementById('careerSpecificQtext').textContent = 'Quiz Complete!';
+    document.getElementById('careerSpecificProgress').textContent = '';
+    document.getElementById('careerSpecificChoices').innerHTML = `
+        <div class="result-panel" style="max-width:600px; margin:0 auto;">
+            <h3>Result for ${currentQuizCareer} Quiz</h3>
+            <p style="font-size:1.4rem;color:var(--accent1);margin:10px 0">${percentage}% Alignment</p>
+            <p>${message}</p>
+        </div>
+        <div style="margin-top:20px;text-align:center"><button class="rocket-cta primary" onclick="viewCareerColleges('${currentQuizCareer}')">Find Colleges for ${currentQuizCareer}</button></div>
+    `;
+}
+// --- End Career Specific Quiz Logic ---
+
+function populateCareerGrid(){
+  const grid=document.getElementById('careerGrid');
+  grid.innerHTML=careerList.map(career=>{
+    const icon=careerIconMap[career.split(' ')[0]]||'fa-question';
+    return `<div class="career-tile" onclick="viewCareerColleges('${career}')"><i class="fas ${icon}" style="font-size:32px;color:var(--accent1)"></i><div class="career-title">${career}</div></div>`;
+  }).join('');
+}
+
+// --- College Data (EXPANDED WITH INITIALS AND COLORS) ---
+const collegeData={
+  'Engineering':[
+    {initials:'UP',name:'University of the Philippines Diliman',location:'Quezon City',programs:['BS Civil Eng','BS Electrical Eng','BS Computer Eng'],about:'The country\'s premier university for engineering programs.', color:'#1F4E79'}, // Blue/Maroon
+    {initials:'DLSU',name:'De La Salle University',location:'Manila',programs:['BS Mechanical Eng','BS Electronics Eng','BS Industrial Eng'],about:'Known for its rigorous engineering programs and strong industry links.', color:'#007F3D'}, // Green
+    {initials:'ADU',name:'Adamson University',location:'Manila',programs:['BS Aeronautical Eng','BS Chemical Eng'],about:'Offers a comprehensive range of engineering courses, focusing on practical skills.', color:'#005691'} // Blue
+  ],
+  'Medicine & Healthcare':[
+    {initials:'UST',name:'University of Santo Tomas',location:'Manila',programs:['BS Biology','BS Medical Technology','Doctor of Medicine (MD)'],about:'One of the oldest and most respected medical schools in the Philippines.', color:'#7D0000'}, // Gold/Red
+    {initials:'UPM',name:'UP Manila College of Medicine',location:'Manila',programs:['Doctor of Medicine (MD)','BS Public Health'],about:'The flagship campus for health sciences education in the UP System.', color:'#1F4E79'},
+    {initials:'CEU',name:'Centro Escolar University',location:'Manila',programs:['BS Nursing','BS Pharmacy','Doctor of Dental Medicine (DMD)'],about:'Strong focus on health sciences and medical professions.', color:'#9E1B32'} // Maroon
+  ],
+  'Computer Science':[
+    {initials:'ADMU',name:'Ateneo de Manila University',location:'Quezon City',programs:['BS Computer Science','BS Information Technology','MS Computer Science'],about:'Leading programs in computer science and data analytics.', color:'#0047AB'}, // Blue
+    {initials:'FEU',name:'Far Eastern University',location:'Manila',programs:['BS Information Systems','BS Computer Science','BS Cybersecurity'],about:'Modern facilities for technology and computing.', color:'#408080'} // Green/Yellow
+  ],
+  'Business Administration':[
+    {initials:'ADMU',name:'Ateneo de Manila University',location:'Quezon City',programs:['BS Management','BS Entrepreneurship','BS Communications Technology Management'],about:'Known for producing top business leaders.', color:'#0047AB'},
+    {initials:'PUP',name:'Polytechnic University of the Philippines',location:'Manila',programs:['BS Business Administration','BS Office Administration'],about:'Known for large student population and accessible programs.', color:'#800000'} // Maroon
+  ],
+  'Accountancy':[
+    {initials:'UST',name:'University of Santo Tomas',location:'Manila',programs:['BS Accountancy','BS Internal Auditing','BS Management Accounting'],about:'Produces topnotchers in the CPA licensure exams.', color:'#7D0000'},
+    {initials:'DLSU',name:'De La Salle University',location:'Manila',programs:['BS Accountancy','BS Applied Corporate Management'],about:'Offers highly competitive accountancy programs.', color:'#007F3D'}
+  ],
+  'Mass Communication':[
+    {initials:'UPB',name:'UP Baguio',location:'Baguio City',programs:['BA Communication Arts','BA Broadcast Communication'],about:'Offers liberal arts education with strong communication programs.', color:'#1F4E79'}
+  ],
+  'Education':[
+    {initials:'PNU',name:'Philippine Normal University',location:'Manila',programs:['BSED Major in Science','BEED Major in Early Childhood Education'],about:'The national center for teacher education.', color:'#008000'}
+  ],
+  'Architecture':[
+    {initials:'UP',name:'University of the Philippines Diliman',location:'Quezon City',programs:['BS Architecture','MS Architecture'],about:'Has one of the oldest and most prestigious architecture schools.', color:'#1F4E79'}
+  ],
+  'Fine Arts & Design':[
+    {initials:'UST',name:'University of Santo Tomas',location:'Manila',programs:['BFA Major in Advertising Arts','BFA Major in Painting'],about:'Home to a strong and long-standing College of Fine Arts and Design.', color:'#7D0000'}
+  ],
+  'Tourism & Hospitality Management':[
+    {initials:'DLSU-CSB',name:'De La Salle-College of Saint Benilde',location:'Manila',programs:['BS Hospitality Management','BS Tourism Management'],about:'Known for its modern facilities and practical curriculum in hospitality.', color:'#007F3D'}
+  ],
+  'Nursing':[
+    {initials:'UPM',name:'UP Manila',location:'Manila',programs:['BS Nursing','MS Nursing'],about:'Highly sought-after nursing program with excellent clinical exposure.', color:'#1F4E79'}
+  ],
+  'Aerospace':[
+    {initials:'PATTS',name:'PATTS College of Aeronautics',location:'Parañaque City',programs:['BS Aeronautical Eng','BS Air Transportation'],about:'A specialized college focusing entirely on aviation and aerospace programs.', color:'#A52A2A'}
+  ],
+  'Police & Military':[
+    {initials:'PNPA',name:'Philippine National Police Academy',location:'Silang, Cavite',programs:['BS Public Safety'],about:'The country\'s premier institution for the police, fire and jail bureaus.', color:'#000080'}
+  ],
+  'Agriculture':[
+    {initials:'UPLB',name:'UP Los Baños',location:'Los Baños, Laguna',programs:['BS Agriculture','BS Agribusiness Management'],about:'The national center for agriculture and development studies.', color:'#1F4E79'}
+  ]
+};
+let currentCareer='';
+
+function viewCareerColleges(career){
+  currentCareer=career;
+  document.getElementById('careerPageTitle').textContent=`${career} — Colleges in the Philippines`;
+  const colleges=collegeData[career]||[{initials:'?',name:'No Colleges Found',location:'Try another career',programs:[],about:'This is placeholder data. Please select another career with existing mock data.', color:'#AAAAAA'}];
+  const collegeWrap=document.getElementById('careerCollegesWrap');
+  collegeWrap.innerHTML=colleges.map(college=>
+    `<div class="school-card" onclick="viewUniversityDetail('${college.name}')">
+      <div class="school-logo" style="${college.color ? `background: ${college.color}; color: #fff;` : ''}">${college.initials}</div>
+      <div class="school-meta">
+        <h3>${college.name}</h3>
+        <p><i class="fas fa-map-marker-alt" style="margin-right:5px"></i>${college.location}</p>
+        <p style="margin-top:6px">${college.about.substring(0,100)}...</p>
+      </div>
+    </div>`
+  ).join('');
+  navigate('career-colleges');
+}
+function viewUniversityDetail(universityName){
+  // Dummy logic to find and display detail, in a real app this fetches real data
+  const data=Object.values(collegeData).flat().find(c=>c.name===universityName);
+  if(!data)return;
+  
+  // Use a dynamic style for the logo
+  document.getElementById('universityLogoLarge').textContent=data.initials;
+  document.getElementById('universityLogoLarge').style.background=data.color;
+  document.getElementById('universityLogoLarge').style.color='#fff'; // Ensure text color is white
+  
+  document.getElementById('universityName').textContent=data.name;
+  document.getElementById('universityLocationDetail').innerHTML=`<i class="fas fa-map-marker-alt"></i><span>${data.location}</span>`;
+  document.getElementById('universityPrograms').innerHTML=data.programs.map(p=>`<div class="program-item">${p}</div>`).join('');
+  document.getElementById('universityAdmission').textContent='Typical admissions include: SHS Report Card, Entrance Exam (e.g., UPCAT/ACET/DLSUCET), Interview, and Medical Clearance. Requirements vary per university.';
+  document.getElementById('universityCampus').textContent='Features include state-of-the-art labs, expansive libraries, student dormitories, sports facilities (gyms, fields), and student organizations.';
+  navigate('university-detail');
+}
+function goBackToCareerColleges(){viewCareerColleges(currentCareer)}
+
+let currentPage='welcome';
+function navigate(pageId){
+  if(currentPage===pageId)return;
+  document.querySelectorAll('.page').forEach(page=>page.classList.remove('show'));
+  document.getElementById(`page-${pageId}`).classList.add('show');
+  if(pageId!=='welcome'){document.getElementById('mainHeader').style.display='flex'}
+  else{document.getElementById('mainHeader').style.display='none'}
+  currentPage=pageId;
+  window.scrollTo(0,0);
+}
+
+// Initial calls and Event Listeners
+document.getElementById('enterBtn').addEventListener('click',()=>navigate('dashboard'))
+document.getElementById('btnTrackQuizStart').addEventListener('click',startTrackQuiz)
+document.getElementById('btnTrackYes').addEventListener('click',()=>trackAnswer('yes'))
+document.getElementById('btnTrackNo').addEventListener('click',()=>trackAnswer('no'))
+document.getElementById('alPrev').addEventListener('click',alumniPrev)
+document.getElementById('alNext').addEventListener('click',alumniNext)
+populateCareerGrid();populateTrackInfos();populateAlumni();
+
+// Confetti Effect (Pure cosmetic)
+(function confettiInit(){const c=document.getElementById('confetti');const ctx=c.getContext('2d');function resize(){c.width=innerWidth;c.height=innerHeight}resize();addEventListener('resize',resize);let particles=[];function spawn(){particles.push({x:Math.random()*c.width,y:-10,vy:1+Math.random()*3,ax:Math.random()*0.02-0.01,r:2+Math.random()*3,color:`hsl(${Math.random()*360} 70% 60%)`})}setInterval(()=>{spawn();if(particles.length>200)particles.splice(0,50)},120);function tick(){ctx.clearRect(0,0,c.width,c.height);for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.vy+=0.02;p.x+=p.ax;p.y+=p.vy;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2,false);ctx.fillStyle=p.color;ctx.fill();if(p.y>c.height)particles.splice(i,1)}requestAnimationFrame(tick)}tick()})()
+</script>
+</body>
+</html>
